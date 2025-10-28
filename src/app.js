@@ -1,22 +1,20 @@
 const express=require("express");
 
 const app=express();
+const port=7777;
 
-app.use("/test",(req,res)=>{
-  res.send("hello from the server:")
-})
-
-app.use("/hello",(req,res)=>{
-  res.send("hello from the serve")
-})
-
-app.use("/hii",(req,res)=>{
-  res.send("hii dear what are you be")
+// This will only handle GET call to /user
+app.get("/user/:name/:userId/:password",(req,res)=>{
+  console.log(req.params)
+  res.send({firstName:"Bimal",lastName:"podh", age:22})
 })
 
 
 
-app.listen(777,()=>{
+
+
+
+app.listen(port,()=>{
   console.log("server is succesfullly listening on port 777....");
   
 })
